@@ -6,11 +6,13 @@ jobs:
     container:
       image: skylyrac/blocksds:slim-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Build Game
-        run: make
+      - uses: actions/checkout@v5
+      - name: Install Build Helpers and Build
+        run: |
+          apt-get update && apt-get install -y gcc python3
+          make
       - name: Upload NDS File
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: EaglercraftDS-1.7.3
           path: EaglercraftDS-1.7.3.nds
