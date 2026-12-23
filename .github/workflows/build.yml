@@ -19,9 +19,11 @@ jobs:
             inline float atan2Deg(float y, float x) { return atan2f(y, x) * 57.29577951308232f; }
           }
           EOF
+          sed -i 's/GameplayHotbar::lastLoadOk()/true/g' source/HotbarIcons.cpp
           make
       - name: Upload NDS File
         uses: actions/upload-artifact@v5
         with:
           name: EaglercraftDS-1.7.3
           path: EaglercraftDS-1.7.3.nds
+
