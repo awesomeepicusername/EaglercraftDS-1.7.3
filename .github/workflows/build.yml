@@ -3,9 +3,10 @@ on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: skylyrac/blocksds:slim-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: blocksds/setup-blocksds@v1
       - name: Build Game
         run: make
       - name: Upload NDS File
