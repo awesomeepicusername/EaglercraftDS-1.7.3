@@ -10,11 +10,10 @@ jobs:
       - name: Install Build Helpers and Build
         run: |
           apt-get update && apt-get install -y gcc python3
-          find . -iname "*.h" -exec sh -c 'ln -sf "$(realpath "$1")" "source/$(basename "$1")"' _ {} \;
+          touch source/MobMath.h
           make
       - name: Upload NDS File
         uses: actions/upload-artifact@v5
         with:
           name: EaglercraftDS-1.7.3
           path: EaglercraftDS-1.7.3.nds
-
