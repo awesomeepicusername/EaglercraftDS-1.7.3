@@ -10,7 +10,15 @@ jobs:
       - name: Install Build Helpers and Build
         run: |
           apt-get update && apt-get install -y gcc python3
-          touch source/MobMath.h
+          cat << 'EOF' > source/MobMath.h
+          #pragma once
+          #include <math.h>
+          namespace MobMath {
+            inline float sinDeg(float deg) { return sinf(deg * 0.017453292519943295f); }
+            inline float cosDeg(float deg) { return cosf(deg * 0.017453292519943295f); }
+            inline float atan2Deg(float y, float x) { return atan2f(y, x) * 57.29577951308232f; }
+          }
+          EOF
           make
       - name: Upload NDS File
         uses: actions/upload-artifact@v5
